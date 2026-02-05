@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmegaChat - Talk to Strangers</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div id="home-page" class="page-container">
+        <div class="hero-content">
+            <h1 class="brand-title">Omega<span class="highlight">Chat</span></h1>
+            <p class="tagline">Talk to strangers, make friends.</p>
+            
+            <div class="online-badge">
+                <span class="pulse-dot"></span>
+                <span id="home-user-count">0 Online</span>
+            </div>
+
+            <div class="rules-box">
+                <p>18+ only. Moderated content. Be respectful.</p>
+            </div>
+
+            <button id="enter-chat-btn" class="btn large-btn">
+                Start Chatting
+            </button>
+        </div>
+    </div>
+
+    <div id="chat-page" class="page-container hidden">
+        
+        <header>
+            <div class="logo-small">Omega<span class="highlight">Chat</span></div>
+            <div class="header-info">
+                <span id="chat-user-count" class="count-text">0 Online</span>
+                <button id="exit-btn" class="icon-btn" title="Leave Chat">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="video-grid">
+            <div class="video-card remote">
+                <video id="remote-video" autoplay playsinline></video>
+                <div class="video-label">Stranger</div>
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p id="status-text">Searching...</p>
+                </div>
+            </div>
+
+            <div class="video-card local">
+                <video id="local-video" autoplay playsinline muted></video>
+                <div class="video-label">You</div>
+            </div>
+        </main>
+
+        <footer class="controls">
+            <button id="next-btn" class="btn primary">
+                <span class="material-icons">skip_next</span> Next Stranger
+            </button>
+            <button id="stop-btn" class="btn danger" disabled>
+                <span class="material-icons">stop</span> Stop
+            </button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
